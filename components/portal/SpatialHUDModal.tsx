@@ -13,7 +13,10 @@ export function SpatialHUDModal({ isOpen, onClose }: SpatialHUDModalProps) {
   if (!isOpen) return null;
 
   const shortcuts = [
-    { key: '1 — 4', action: 'Shift Monolith View', note: 'Obsidian, Solar Glory, Rose Alloy, or Wireframe' },
+    { key: 'V', action: 'Pure 3D Spatial Gallery', note: 'Collapse foreground UI for unencumbered kingdom flythrough' },
+    { key: 'P', action: 'Autopilot Cinematic Tour', note: 'Glide automatically through all 5 chambers at cinematic pace' },
+    { key: 'O', action: 'Optics & Volumetrics', note: 'Adjust fog density, 2.39:1 letterbox, stabilizer, and chimes' },
+    { key: '1 — 5', action: 'Direct Chamber Glide', note: 'Instant Google Earth zoom traversal to Chambers I through V' },
     { key: 'Space', action: 'Toggle Master Audio', note: 'Initiate or pause sovereign 432 Hz track' },
     { key: 'C', action: 'Frequency Matrix', note: 'Pythagorean 432 Hz vs 440 Hz acoustic calibration' },
     { key: 'S', action: 'Sub-Binaural Hum', note: 'Toggle 28 Hz infrasound grounding drone' },
@@ -39,15 +42,15 @@ export function SpatialHUDModal({ isOpen, onClose }: SpatialHUDModalProps) {
           <div>
             <div className="flex items-center gap-2.5 mb-1.5">
               <Keyboard size={13} className="text-[#B76E79]" />
-              <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-[#B76E79] font-bold">
-                SPATIAL INTERACTION MATRIX
+              <span className="text-[10px] tracking-[0.25em] uppercase text-[#B76E79] font-medium">
+                Atelier Guide
               </span>
             </div>
             <h2 id="spatial-hud-title" className="text-xl sm:text-2xl font-serif font-light text-[#F4F1EC]">
-              Keyboard Telemetry & Shortcuts
+              Keyboard Navigation
             </h2>
-            <p className="text-xs font-mono text-[#F4F1EC]/45 mt-1 tracking-wider">
-              Autonomous controls for fluid navigation across the Sanctum
+            <p className="text-xs text-[#F4F1EC]/60 mt-1 font-light tracking-wide">
+              Direct controls for fluid navigation across the Sanctum archive
             </p>
           </div>
 

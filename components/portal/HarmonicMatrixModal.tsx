@@ -126,16 +126,16 @@ export function HarmonicMatrixModal({ isOpen, onClose }: HarmonicMatrixModalProp
         <div className="flex items-start justify-between border-b border-[#F4F1EC]/10 pb-6 mb-8">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#B76E79] animate-pulse" />
-              <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-[#B76E79] font-bold">
-                ACOUSTIC CALIBRATION ENGINE
+              <span className="w-1.5 h-1.5 rounded-full bg-[#B76E79]" />
+              <span className="text-[10px] tracking-[0.25em] uppercase text-[#B76E79] font-medium">
+                Harmonic Study
               </span>
             </div>
             <h2 id="harmonic-matrix-title" className="text-2xl sm:text-3xl font-serif font-light text-[#F4F1EC]">
-              Pythagorean Frequency Matrix
+              Pythagorean Resonance Matrix
             </h2>
-            <p className="text-xs font-mono text-[#F4F1EC]/50 mt-1 tracking-wider">
-              Natural Harmonic Resonance (A=432 Hz) vs Standard Equal Temperament (A=440 Hz)
+            <p className="text-xs text-[#F4F1EC]/60 mt-1 font-light tracking-wide">
+              Natural Harmonic Resonance (A=432 Hz) compared with Standard Concert Pitch (A=440 Hz)
             </p>
           </div>
 

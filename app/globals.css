@@ -9,11 +9,12 @@
 }
 
 :root {
-  --bg: #f5f2ed;
-  --ink: #121212;
+  --bg: #faf8f5;
+  --ink: #181614;
   --accent: #b76e79;
-  --ink-muted: rgba(18, 18, 18, 0.5);
-  --ink-faint: rgba(18, 18, 18, 0.08);
+  --accent-gold: #c5a07a;
+  --ink-muted: rgba(24, 22, 20, 0.55);
+  --ink-faint: rgba(24, 22, 20, 0.08);
   --white: #ffffff;
   
   /* Font Families */
@@ -56,6 +57,18 @@ body {
 ::selection {
   background: var(--accent);
   color: var(--bg);
+}
+
+/* Pure 3D Spatial Gallery Mode (collapses foreground DOM text for unencumbered flythrough) */
+body.pure-3d-active #page-content-wrapper {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: scale(0.96);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+#page-content-wrapper {
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Variation 3 Specific Design Tokens */
@@ -347,6 +360,25 @@ h1, h2, h3, .serif {
 
 .animate-fade-in {
   animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 16s linear infinite;
+}
+
+.gold-foil-text {
+  background: linear-gradient(135deg, #181614 0%, #b76e79 40%, #c5a07a 70%, #181614 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* Print Optimization for Digital Seal & Archival Reports */

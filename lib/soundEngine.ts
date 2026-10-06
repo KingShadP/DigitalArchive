@@ -175,6 +175,40 @@ class SoundEngine {
     }
   }
 
+  // Play Web Audio pentatonic acoustic chime cascade for portal threshold entrance
+  public playPentatonicChime(baseFreq = 432) {
+    if (this.isMuted) return;
+    try {
+      const ctx = this.initCtx();
+      if (!ctx) return;
+
+      // Pentatonic ratios (root, major 2nd, major 3rd, perfect 5th, major 6th)
+      const ratios = [1.0, 1.125, 1.25, 1.5, 1.6875];
+      const now = ctx.currentTime;
+
+      ratios.forEach((ratio, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(baseFreq * ratio, now + idx * 0.05);
+
+        // Soft shimmer
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.05);
+        gain.gain.linearRampToValueAtTime(0.028 / (idx + 1), now + idx * 0.05 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.00001, now + idx * 0.05 + 1.6);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now + idx * 0.05);
+        osc.stop(now + idx * 0.05 + 1.65);
+      });
+    } catch {
+      // AudioContext gracefully ignored
+    }
+  }
+
   // Toggle 28 Hz Sub-Harmonic Binaural Grounding Hum
   public toggleSubHarmonic(): boolean {
     const ctx = this.initCtx();

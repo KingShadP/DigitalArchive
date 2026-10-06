@@ -13,7 +13,7 @@ export const metadata: Metadata = constructMetadata({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#f5f2ed',
+  themeColor: '#070605',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -28,7 +28,7 @@ export default function RootLayout({
   const personSchema = generatePersonJsonLd();
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth bg-[#070605]">
       <head>
         <script
           type="application/ld+json"
@@ -43,7 +43,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased selection:bg-[#b76e79] selection:text-[#f5f2ed] bg-[#f5f2ed] text-[#121212]">
+      <body className="antialiased selection:bg-[#b76e79] selection:text-[#faf8f5] bg-[#070605] text-[#faf8f5]">
         {children}
       </body>
     </html>
